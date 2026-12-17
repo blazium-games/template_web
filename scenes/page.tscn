@@ -1,19 +1,188 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/follow.gd" id="1_follow"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_pixel_adventure_1/bg_blue.png" id="2_bg"]
+[ext_resource type="Script" path="res://scripts/drift.gd" id="3_drift"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_pixel_adventure_1/grass_top.png" id="4_grass"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_pixel_adventure_1/dirt.png" id="5_dirt"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_pixel_adventure_1/frog_run.png" id="6_frog"]
+[ext_resource type="Script" path="res://scripts/sheet_loop.gd" id="7_loop"]
+[ext_resource type="Texture2D" path="res://assets/pixelfrog_pixel_adventure_1/flag_idle.png" id="8_flag"]
+[ext_resource type="Theme" path="res://scenes/web_theme.tres" id="9_theme"]
+[ext_resource type="PackedScene" path="res://scenes/pause_veil.tscn" id="11_pause"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/chill_loop.ogg" id="12_music"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/page_open.ogg" id="13_sfx"]
+
+[sub_resource type="StyleBoxFlat" id="card_style"]
+bg_color = Color(0.137, 0.11, 0.216, 0.94)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.678, 0.255, 0.871, 0.6)
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 8
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="StyleBoxFlat" id="pill_style"]
+bg_color = Color(0.137, 0.11, 0.216, 0.94)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.678, 0.255, 0.871, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
 
 [node name="Follow" type="Node2D"]
 script = ExtResource("1_follow")
 
 [node name="SheetLens" type="Camera2D" parent="."]
+anchor_mode = 0
 
-[node name="Field" type="Polygon2D" parent="."]
-polygon = PackedVector2Array(0, 0, 1280, 0, 1280, 720, 0, 720)
-color = Color(0.16, 0.14, 0.1, 1)
+[node name="Field" type="TextureRect" parent="."]
+mouse_filter = 2
+offset_right = 512.0
+offset_bottom = 320.0
+scale = Vector2(3, 3)
+texture = ExtResource("2_bg")
+stretch_mode = 1
+script = ExtResource("3_drift")
 
-[node name="FocusedPage" type="ColorRect" parent="."]
-offset_left = 80
-offset_top = 80
-offset_right = 480
-offset_bottom = 280
-color = Color(0.7, 0.5, 0.2, 1)
+[node name="GrassTop" type="TextureRect" parent="."]
+mouse_filter = 2
+offset_top = 576.0
+offset_right = 432.0
+offset_bottom = 592.0
+scale = Vector2(3, 3)
+texture = ExtResource("4_grass")
+stretch_mode = 1
+
+[node name="Dirt" type="TextureRect" parent="."]
+mouse_filter = 2
+offset_top = 624.0
+offset_right = 432.0
+offset_bottom = 656.0
+scale = Vector2(3, 3)
+texture = ExtResource("5_dirt")
+stretch_mode = 1
+
+[node name="Flag" type="Sprite2D" parent="."]
+position = Vector2(1010, 480)
+scale = Vector2(3, 3)
+texture = ExtResource("8_flag")
+hframes = 10
+script = ExtResource("7_loop")
+fps = 12.0
+
+[node name="Frog" type="Sprite2D" parent="."]
+position = Vector2(180, 528)
+scale = Vector2(3, 3)
+texture = ExtResource("6_frog")
+hframes = 12
+script = ExtResource("7_loop")
+fps = 20.0
+
+[node name="FocusedPage" type="Panel" parent="."]
+mouse_filter = 2
+offset_left = 360.0
+offset_top = 110.0
+offset_right = 920.0
+offset_bottom = 330.0
+theme = ExtResource("9_theme")
+theme_override_styles/panel = SubResource("card_style")
+
+[node name="Accent" type="ColorRect" parent="FocusedPage"]
+layout_mode = 0
+mouse_filter = 2
+offset_right = 560.0
+offset_bottom = 8.0
+color = Color(0.678, 0.255, 0.871, 1)
+
+[node name="Title" type="Label" parent="FocusedPage"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 26.0
+offset_right = 532.0
+offset_bottom = 74.0
+theme_override_font_sizes/font_size = 48
+text = "The page is open"
+
+[node name="Body" type="Label" parent="FocusedPage"]
+layout_mode = 0
+offset_left = 28.0
+offset_top = 86.0
+offset_right = 532.0
+offset_bottom = 300.0
+theme_override_colors/font_color = Color(0.85, 0.8, 0.94, 1)
+text = "This is scenes/page.tscn. It opened because the page had focus first. Swap in your own page here. Esc pauses."
+autowrap_mode = 2
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="Hud" type="Control" parent="Overlay"]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+offset_right = 1280.0
+offset_bottom = 720.0
+theme = ExtResource("9_theme")
+
+[node name="FocusPill" type="Panel" parent="Overlay/Hud"]
+layout_mode = 0
+mouse_filter = 2
+offset_left = 1060.0
+offset_top = 20.0
+offset_right = 1260.0
+offset_bottom = 64.0
+theme_override_styles/panel = SubResource("pill_style")
+
+[node name="Dot" type="ColorRect" parent="Overlay/Hud/FocusPill"]
+layout_mode = 0
+mouse_filter = 2
+offset_left = 16.0
+offset_top = 14.0
+offset_right = 32.0
+offset_bottom = 30.0
+color = Color(0.43, 0.88, 0.48, 1)
+
+[node name="State" type="Label" parent="Overlay/Hud/FocusPill"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 4.0
+offset_right = 196.0
+offset_bottom = 40.0
+text = "FOCUSED"
+
+[node name="Brand" type="Label" parent="Overlay/Hud"]
+layout_mode = 0
+offset_left = 860.0
+offset_top = 672.0
+offset_right = 1256.0
+offset_bottom = 708.0
+theme_override_colors/font_color = Color(0.93, 0.88, 1, 1)
+theme_override_colors/font_shadow_color = Color(0.137, 0.11, 0.216, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+text = "Made with Blazium"
+horizontal_alignment = 2
+
+[node name="Fade" type="ColorRect" parent="Overlay/Hud"]
+layout_mode = 0
+mouse_filter = 2
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.0745, 0.0549, 0.1255, 1)
+
+[node name="PauseVeil" parent="." instance=ExtResource("11_pause")]
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_music")
+volume_db = -16.0
+
+[node name="Sfx" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_sfx")
+volume_db = -8.0
