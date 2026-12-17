@@ -9,13 +9,16 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 - scenes/opener.tscn is the main scene. The layout lives here so the editor is not empty.
 - scenes/page.tscn is the follow-on scene.
 - scripts/rules.gd holds the loop and the reject. Autowork tests this file. It does not need a window.
-- scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene.
+- scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene, mirrors rules.focused into the veil, focus pill, and music every frame, and only plays sound after focus.
+- scenes/pause_veil.tscn shows "PAUSED" while BootGuard holds the tree. scenes/web_theme.tres holds the m5x7 font.
+- scripts/sheet_loop.gd and scripts/drift.gd animate the pixel art. assets/ holds the CC0 art, font, and sounds (see assets/CREDITS.md).
 - autoload/boot_guard.gd checks the input map, clamps volume to 0..1, and pauses on halt.
 - autoload/launch_events.gd sends session_start, boot_ok, first_input, session_end, and quit only after app_id and build_id are both set.
 - mcp/register.gd registers the game MCP tools.
 - tests/gdscript holds the Autowork tests.
 - tools/check_names.py fails if a gameplay declaration matches the source template.
 - docs/crash-reporting.md explains the sidecar.
+- tools/capture/capture.tscn and demo_driver.gd play the scripted demo used for docs/media/preview.mp4.
 
 ## Extend
 
